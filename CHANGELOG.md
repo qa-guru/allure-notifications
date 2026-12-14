@@ -1,5 +1,15 @@
 # Changelog
 
+## v 6.3.5
+
+### English
+
+- **fix(core): bundle DejaVu fonts inside the package** — collage text no longer depends on host fonts. The ubuntu-26.04 runner image `20261129.x` dropped the preinstalled font set, and on such fontless hosts every letter glyph (titles, suite names, verdicts, Cyrillic) silently vanished from Telegram collages while digits still painted via a fallback. DejaVu Sans / Sans Mono (regular+bold, license included) now ship in `core` assets and are registered at import time, so renders are identical on CI runners, Jenkins agents and laptops alike.
+
+### Russian
+
+- **fix(core): шрифты DejaVu зашиты в пакет** — текст коллажа больше не зависит от шрифтов хоста. В образе раннера ubuntu-26.04 `20261129.x` выкинули предустановленные шрифты, и на таких безшрифтовых хостах все буквы (заголовки, имена сьютов, вердикты, кириллица) молча пропадали из телеграм-коллажей, а цифры кое-как рисовались фолбэком. DejaVu Sans / Sans Mono (regular+bold, с лицензией) теперь лежат в assets `core` и регистрируются при импорте — рендер одинаковый на CI-раннерах, Jenkins-агентах и ноутбуках.
+
 ## v 6.3.4
 
 ### English
