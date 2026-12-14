@@ -16,7 +16,7 @@
   },
   "proxy": {
     "type": "socks5",
-    "host": "proxy.qaguru.school",
-    "port": 7777
+    "host": "proxy.example.com",
+    "port": 1080
   }
 }

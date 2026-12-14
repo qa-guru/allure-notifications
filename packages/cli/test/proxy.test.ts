@@ -63,8 +63,8 @@ describe("@qa-guru/allure-notifications proxy resolve", () => {
 
   it("buildProxyUri encodes basic auth", () => {
     assert.equal(
-      buildProxyUri({ type: "socks5", host: "proxy.qaguru.school", port: 7777 }),
-      "socks5://proxy.qaguru.school:7777",
+      buildProxyUri({ type: "socks5", host: "proxy.example.com", port: 7777 }),
+      "socks5://proxy.example.com:7777",
     );
     assert.equal(
       buildProxyUri({
@@ -231,7 +231,7 @@ describe("@qa-guru/allure-notifications proxy live wiring", () => {
       {
         base: {},
         telegram: { token: "1:t", chat: ADR008_CHAT_ID },
-        proxy: { type: "socks5", host: "proxy.qaguru.school", port: 7777 },
+        proxy: { type: "socks5", host: "proxy.example.com", port: 7777 },
       },
       {
         dryRun: false,
