@@ -353,13 +353,6 @@ jobs:
           name: allure-results
           path: allure-results/
 
-      # The pinned published CLI renders panel text through fontconfig, whose
-      # generic-family resolution is unreliable on ubuntu-26.04 images (letters
-      # silently drop out of the collage even though DejaVu files exist).
-      # Keep the font files guaranteed present until the pin carries bundled fonts.
-      - name: Install fonts for canvas rendering
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fontconfig fonts-dejavu-core
-
       - name: Gate (mode)
         id: gate
         env:
