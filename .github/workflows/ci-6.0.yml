@@ -353,6 +353,12 @@ jobs:
           name: allure-results
           path: allure-results/
 
+      # The pinned published CLI renders panel text via fontconfig but has no
+      # bundled fonts yet; ubuntu-26.04 images >= 20261129 ship no fonts at
+      # all, so without this step letters silently drop out of the collage.
+      - name: Install fonts for canvas rendering
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fontconfig fonts-dejavu-core
+
       - name: Gate (mode)
         id: gate
         env:
