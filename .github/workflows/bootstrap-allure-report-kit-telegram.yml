@@ -126,7 +126,7 @@ jobs:
             encoding="utf-8",
           )
           PY
-          npx @qa-guru/allure-notifications@6.0.14 send \
+          npx @qa-guru/allure-notifications@6.3.5 send \
             --config bootstrap-telegram.json \
             --live
 
