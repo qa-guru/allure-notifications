@@ -1,35 +1,33 @@
 /**
- * Deterministic font stacks for node-canvas renders.
+ * Deterministic fonts for node-canvas renders.
  *
- * On Linux runners fontconfig may resolve generic `sans-serif`/`monospace` to
- * a font without Cyrillic coverage (e.g. Bitstream Charter on ubuntu-latest),
- * which silently drops glyphs like "Пройден". Probing well-known font files
- * and putting the found families first in the stack keeps renders
- * deterministic; where none exist the stack falls back to generics as before.
+ * DejaVu Sans / Sans Mono ship inside the package (`assets/fonts/`, see
+ * LICENSE-dejavu.txt there) and are registered at import time, so renders do
+ * not depend on host fonts at all. Host dependence broke twice already:
+ * generic `sans-serif` could resolve to a font without Cyrillic coverage
+ * (Bitstream Charter on ubuntu-latest), silently dropping glyphs like
+ * "Пройден"; then the ubuntu-26.04 image 20261129.x dropped the preinstalled
+ * DejaVu set entirely, leaving a fallback that paints digits but no letters.
+ * The stacks still end in generic families so glyphs outside DejaVu coverage
+ * (e.g. CJK) can fall through to host fonts where present.
  */
 
 import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 import { GlobalFonts } from "@napi-rs/canvas";
 
+/** dist/src/collage/fonts.js → package root is three levels up. */
+const BUNDLED_FONT_DIR = fileURLToPath(
+  new URL("../../../assets/fonts/", import.meta.url),
+);
+
 const FONT_FILES = [
-  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-  "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-  "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf",
-  "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
-  "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-  "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-  "/usr/share/fonts/truetype/liberation/LiberationMono-Regular.ttf",
-  "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
-  "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
-  "/usr/share/fonts/liberation/LiberationSans-Bold.ttf",
-  "/usr/share/fonts/liberation/LiberationMono-Regular.ttf",
-  "/usr/share/fonts/liberation/LiberationMono-Bold.ttf",
-  "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
-  "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
-  "/usr/share/fonts/truetype/noto/NotoSansMono-Regular.ttf",
-  "/usr/share/fonts/truetype/noto/NotoSansMono-Bold.ttf",
-];
+  "DejaVuSans.ttf",
+  "DejaVuSans-Bold.ttf",
+  "DejaVuSansMono.ttf",
+  "DejaVuSansMono-Bold.ttf",
+].map((name) => `${BUNDLED_FONT_DIR}${name}`);
 
 export function registerFonts(
   paths: readonly string[] = FONT_FILES,
