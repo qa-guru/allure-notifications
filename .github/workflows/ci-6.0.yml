@@ -353,9 +353,10 @@ jobs:
           name: allure-results
           path: allure-results/
 
-      # The pinned published CLI renders panel text via fontconfig but has no
-      # bundled fonts yet; ubuntu-26.04 images >= 20261129 ship no fonts at
-      # all, so without this step letters silently drop out of the collage.
+      # The pinned published CLI renders panel text through fontconfig, whose
+      # generic-family resolution is unreliable on ubuntu-26.04 images (letters
+      # silently drop out of the collage even though DejaVu files exist).
+      # Keep the font files guaranteed present until the pin carries bundled fonts.
       - name: Install fonts for canvas rendering
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fontconfig fonts-dejavu-core
 
@@ -393,7 +394,7 @@ jobs:
         if: steps.gate.outputs.mode != 'skip'
         env:
           MODE: ${{ steps.gate.outputs.mode }}
-          CLI_PIN: '6.3.2'
+          CLI_PIN: '6.3.4'
           REF_NAME: ${{ github.ref_name }}
           SHORT_SHA: ${{ github.sha }}
           BUILD_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
